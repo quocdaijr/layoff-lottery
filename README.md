@@ -7,5 +7,8 @@ Setup:
 1. Repo secrets: `TELEGRAM_BOT_TOKEN` (from @BotFather), `TELEGRAM_CHAT_ID` (your chat with the bot).
 2. Settings → Pages → branch `main`, folder `/docs`.
 3. Edit `docs/config.json` (dates), `docs/memes.json`, `docs/lessons.json`, `docs/skills.json`.
+4. Optional secret `GEMINI_API_KEY` (free tier works): each day's meme caption, lesson and skill are
+   generated fresh on a trending imgflip template. Models in `gemini_models` are tried in order; if all
+   fail, the card falls back to the static json lists.
 
 Local: `python -m unittest` · `python daily.py --dry-run`

@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 from datetime import date
 
 import daily
@@ -82,6 +83,100 @@ class Render(unittest.TestCase):
         self.assertEqual(daily.counter(card, "en"), "Day 27")
         self.assertNotIn("27/", text)
         self.assertNotIn(daily.QUESTION_EN, text)
+
+
+GOOD = {
+    "meme": {"vi": "mv", "en": "me"},
+    "lesson": {"topic": "SQL", "vi": "lv", "en": "le"},
+    "skill": {"name": "X", "vi": "sv", "en": "se"},
+}
+TEMPLATES = [
+    {"name": "Used", "url": "https://i.imgflip.com/used.jpg"},
+    {"name": "Evil", "url": "https://evil.example/x.jpg"},
+    {"name": "Fresh", "url": "https://i.imgflip.com/fresh.jpg"},
+]
+RECENT = [{"meme": {"url": "https://i.imgflip.com/used.jpg"}, "lesson": {"topic": "Cache", "en": "old"}, "skill": {"name": "Old skill"}}]
+MODELS = {"gemini_models": ["first", "second"]}
+
+
+def fake_fetch(failing=(), fail_first=0):
+    """Stand-in for fetch_json: serves imgflip templates, fails the listed gemini models or the first N gemini calls."""
+    calls = []
+
+    def fetch(url, data=None, headers=None):
+        calls.append(url)
+        if url == daily.IMGFLIP_API:
+            return {"data": {"memes": TEMPLATES}}
+        if any(f"/{m}:" in url for m in failing) or len(calls) - 1 <= fail_first:
+            raise RuntimeError("429 quota")
+        return {"candidates": [{"content": {"parts": [{"text": daily.json.dumps(GOOD)}]}}]}
+
+    fetch.calls = calls
+    return fetch
+
+
+class ParseGenerated(unittest.TestCase):
+    def test_valid_passes_through(self):
+        self.assertEqual(daily.parse_generated(GOOD), GOOD)
+
+    def test_missing_field_raises(self):
+        with self.assertRaises(ValueError):
+            daily.parse_generated({**GOOD, "skill": {"name": "X", "vi": "sv"}})
+
+    def test_blank_or_non_string_raises(self):
+        for bad in ("  ", 5, None):
+            with self.assertRaises(ValueError):
+                daily.parse_generated({**GOOD, "lesson": {**GOOD["lesson"], "en": bad}})
+
+    def test_non_object_raises(self):
+        with self.assertRaises(ValueError):
+            daily.parse_generated(["not", "a", "card"])
+
+    def test_long_text_is_cut(self):
+        out = daily.parse_generated({**GOOD, "meme": {"vi": "x" * 5000, "en": "me"}})
+        self.assertEqual(len(out["meme"]["vi"]), daily.MAX_CAPTION)
+
+
+class PickTemplate(unittest.TestCase):
+    def test_skips_used_and_foreign_hosts(self):
+        used = {"https://i.imgflip.com/used.jpg"}
+        for day_n in (1, 2, 3):
+            self.assertEqual(daily.pick_template(TEMPLATES, day_n, used)["name"], "Fresh")
+
+
+@mock.patch.object(daily.time, "sleep")
+class Content(unittest.TestCase):
+    def test_prompt_lists_recent_lessons_and_skills(self, sleep):
+        prompt = daily.build_prompt("Drake", RECENT)
+        for needle in ("Drake", "Cache", "Old skill"):
+            self.assertIn(needle, prompt)
+
+    def test_generated_card_uses_imgflip_url(self, sleep):
+        parts = daily.content(MODELS, "key", 1, RECENT, fake_fetch())
+        self.assertEqual(parts["meme"], {"url": "https://i.imgflip.com/fresh.jpg", "vi": "mv", "en": "me"})
+        self.assertEqual(parts["lesson"], GOOD["lesson"])
+
+    def test_switches_to_next_model_when_first_fails(self, sleep):
+        fetch = fake_fetch(failing=("first",))
+        parts = daily.content(MODELS, "key", 1, RECENT, fetch)
+        self.assertEqual(parts["skill"], GOOD["skill"])
+        self.assertIn("/second:", fetch.calls[-1])
+
+    def test_falls_back_to_static_when_all_models_fail(self, sleep):
+        parts = daily.content(MODELS, "key", 1, RECENT, fake_fetch(failing=("first", "second")))
+        self.assertEqual(parts["meme"], daily.pick(daily.load("docs/memes.json"), 1))
+
+    def test_retries_the_list_once_after_a_pause(self, sleep):
+        fetch = fake_fetch(fail_first=2)  # both models fail on the first pass
+        parts = daily.content(MODELS, "key", 1, RECENT, fetch)
+        self.assertEqual(parts["lesson"], GOOD["lesson"])
+        sleep.assert_called_once_with(daily.RETRY_WAIT_S)
+
+    def test_no_key_never_calls_the_network(self, sleep):
+        fetch = fake_fetch()
+        parts = daily.content(MODELS, None, 2, RECENT, fetch)
+        self.assertEqual(fetch.calls, [])
+        self.assertEqual(parts["lesson"], daily.pick(daily.load("docs/lessons.json"), 2))
 
 
 if __name__ == "__main__":
