@@ -1,6 +1,13 @@
+import contextlib
+import io
+import json
+import os
+import tempfile
 import unittest
+import urllib.error
+from datetime import date, datetime
+from pathlib import Path
 from unittest import mock
-from datetime import date
 
 import daily
 
@@ -177,6 +184,152 @@ class Content(unittest.TestCase):
         parts = daily.content(MODELS, None, 2, RECENT, fetch)
         self.assertEqual(fetch.calls, [])
         self.assertEqual(parts["lesson"], daily.pick(daily.load("docs/lessons.json"), 2))
+
+
+STATIC = {
+    "docs/memes.json": [{"url": "u", "vi": "mv", "en": "me"}],
+    "docs/lessons.json": [GOOD["lesson"]],
+    "docs/skills.json": [GOOD["skill"]],
+}
+
+
+class Main(unittest.TestCase):
+    """main() end to end in a temp project dir, with Telegram replaced by a recorder."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.data = self.root / "docs" / "data"
+        (self.root / "docs").mkdir()
+        for name, obj in STATIC.items():
+            (self.root / name).write_text(json.dumps(obj), encoding="utf-8")
+        self.sent = []
+        self.telegram = mock.Mock(side_effect=lambda token, method, **params: self.sent.append(method))
+        for patcher in (
+            mock.patch.object(daily, "ROOT", self.root),
+            mock.patch.object(daily, "DATA", self.data),
+            mock.patch.object(daily, "telegram", self.telegram),
+            mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}, clear=True),
+        ):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def run_main(self, today, *argv, end=None):
+        cfg = {"start_date": "2026-10-01", "end_date": end, "timezone": "Asia/Ho_Chi_Minh"}
+        (self.root / "docs" / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
+        with mock.patch.object(daily, "datetime") as clock, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            clock.now.return_value = datetime.fromisoformat(today)
+            return daily.main(list(argv))
+
+    def files(self):
+        return sorted(p.name for p in self.data.glob("*.json")) if self.data.exists() else []
+
+    def test_active_day_saves_the_card_and_sends_photo_then_text(self):
+        self.assertEqual(self.run_main("2026-10-03"), 0)
+        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(self.files(), ["2026-10-03.json", "index.json"])
+        card = json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))
+        self.assertEqual((card["day_n"], card["total_days"], card["lesson"]), (3, None, GOOD["lesson"]))
+        self.assertEqual(json.loads((self.data / "index.json").read_text(encoding="utf-8")), ["2026-10-03"])
+
+    def test_index_lists_only_card_dates_in_order(self):
+        for today in ("2026-10-03", "2026-10-04"):
+            self.run_main(today)
+        self.assertEqual(json.loads((self.data / "index.json").read_text(encoding="utf-8")), ["2026-10-03", "2026-10-04"])
+
+    def test_second_run_on_the_same_day_sends_nothing(self):
+        self.run_main("2026-10-03")
+        self.sent.clear()
+        self.assertEqual(self.run_main("2026-10-03"), 0)
+        self.assertEqual(self.sent, [])
+
+    def test_failed_send_is_not_repeated_on_rerun(self):
+        self.telegram.side_effect = RuntimeError("telegram down")
+        with self.assertRaises(RuntimeError):
+            self.run_main("2026-10-03")
+        self.assertIn("2026-10-03.json", self.files())  # saved before sending
+        self.telegram.side_effect = lambda token, method, **params: self.sent.append(method)
+        self.run_main("2026-10-03")
+        self.assertEqual(self.sent, [])
+
+    def test_before_the_start_date_does_nothing(self):
+        self.assertEqual(self.run_main("2026-09-30"), 0)
+        self.assertEqual((self.sent, self.files()), ([], []))
+
+    def test_missing_telegram_secrets_fails_without_saving(self):
+        del os.environ["TELEGRAM_CHAT_ID"]
+        self.assertEqual(self.run_main("2026-10-03"), 1)
+        self.assertEqual((self.sent, self.files()), ([], []))
+
+    def test_dry_run_sends_and_saves_nothing_and_needs_no_secrets(self):
+        os.environ.clear()
+        self.assertEqual(self.run_main("2026-10-03", "--dry-run"), 0)
+        self.assertEqual((self.sent, self.files()), ([], []))
+
+    def test_dry_run_previews_even_when_the_card_exists(self):
+        self.run_main("2026-10-03")
+        with mock.patch.object(daily, "dry_send") as preview:
+            self.run_main("2026-10-03", "--dry-run")
+        self.assertEqual([call.args[1] for call in preview.call_args_list], ["sendPhoto", "sendMessage"])
+
+    def test_end_date_sends_the_last_card_and_the_final_message_once(self):
+        self.assertEqual(self.run_main("2026-10-05", end="2026-10-05"), 0)
+        self.assertEqual(self.sent, ["sendPhoto", "sendMessage", "sendMessage"])
+        self.assertEqual(self.files(), ["2026-10-05.json", "final.json", "index.json"])
+        self.assertEqual(json.loads((self.data / "2026-10-05.json").read_text(encoding="utf-8"))["total_days"], 5)
+        self.sent.clear()
+        self.run_main("2026-10-06", end="2026-10-05")
+        self.assertEqual(self.sent, [])
+
+    def test_missed_end_date_sends_only_the_final_message(self):
+        self.run_main("2026-10-07", end="2026-10-05")
+        self.assertEqual(self.sent, ["sendMessage"])
+        self.assertEqual(self.files(), ["final.json"])
+
+
+class Io(unittest.TestCase):
+    def urlopen(self, body=b"{}", error=None):
+        reply = error or io.BytesIO(body)
+        return mock.patch.object(daily.urllib.request, "urlopen", side_effect=[reply])
+
+    def http_error(self, code):
+        return urllib.error.HTTPError("https://x", code, "bad", {}, io.BytesIO(b"quota exceeded"))
+
+    def test_telegram_posts_form_fields_to_the_bot_url(self):
+        with self.urlopen(b'{"ok": true}') as urlopen:
+            daily.telegram("TOKEN", "sendMessage", chat_id="1", text="hi")
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.telegram.org/botTOKEN/sendMessage")
+        self.assertEqual(request.data, b"chat_id=1&text=hi")
+
+    def test_telegram_raises_when_the_api_says_not_ok(self):
+        with self.urlopen(b'{"ok": false, "description": "chat not found"}'), self.assertRaisesRegex(RuntimeError, "chat not found"):
+            daily.telegram("TOKEN", "sendMessage")
+
+    def test_telegram_raises_with_the_http_status(self):
+        with self.urlopen(error=self.http_error(403)), self.assertRaisesRegex(RuntimeError, "403"):
+            daily.telegram("TOKEN", "sendMessage")
+
+    def test_fetch_json_sends_json_body_and_headers(self):
+        with self.urlopen(b'{"a": 1}') as urlopen:
+            self.assertEqual(daily.fetch_json("https://x", {"q": 1}, {"X-goog-api-key": "k"}), {"a": 1})
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.data, b'{"q": 1}')
+        self.assertEqual(request.get_header("X-goog-api-key"), "k")
+
+    def test_fetch_json_raises_with_status_and_body(self):
+        with self.urlopen(error=self.http_error(429)), self.assertRaisesRegex(RuntimeError, "429 quota exceeded"):
+            daily.fetch_json("https://x")
+
+    def test_recent_cards_returns_the_newest_ones_oldest_first(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(daily, "DATA", Path(tmp)), \
+                mock.patch.object(daily, "RECENT_DAYS", 2):
+            for day in ("2026-10-01", "2026-10-03", "2026-10-02"):
+                daily.write_json(f"{day}.json", {"date": day})
+            daily.rebuild_index()  # index.json must not be read as a card
+            self.assertEqual([c["date"] for c in daily.recent_cards()], ["2026-10-02", "2026-10-03"])
 
 
 if __name__ == "__main__":
