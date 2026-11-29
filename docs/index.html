@@ -113,7 +113,7 @@ const T = {
         day:"Ngày", survived:"sống sót", tickets:"vé đã gom", left:"còn", daysLeft:"ngày", open:"không có ngày kết thúc", enter:"Nhập ngày bắt đầu để chơi.",
         why:"Sao chưa nộp đơn nghỉ việc luôn đi?", whyPh:"Viết câu trả lời thật của bạn. Đọc lại tuần sau.",
         since:"Từ ngày bắt đầu đến nay", days:"ngày", lessons:"kiến thức có thể học", skills:"kỹ năng có thể thử",
-        estNote:"Ước tính: mỗi ngày một việc. Tích vào cái bạn đã làm thật.", lessonsTitle:"📚 Kiến thức", skillsTitle:"🛠 Kỹ năng",
+        estNote:"Lấy từ thẻ thật bot đã gửi. Tích vào cái bạn đã làm thật.", lessonsTitle:"📚 Kiến thức", skillsTitle:"🛠 Kỹ năng",
         history:"Lịch sử bot Telegram", lesson:"Kiến thức", skill:"Kỹ năng mới", question:"Sao hôm nay chưa phải ngày cuối?", ph:"Trả lời của bạn (lưu trên máy này)" },
   en: { change:"Change", setup:"Whose timeline?", owner:"Bot owner (dates from config, with Telegram history)", guest:"Guest (your own dates, saved on this device)",
         start:"Start date", end:"End date (optional)", note:"Guest dates are saved only in this browser. Sent nowhere.", cancel:"Cancel", save:"Save",
@@ -121,7 +121,7 @@ const T = {
         day:"Day", survived:"survived", tickets:"tickets collected", left:"", daysLeft:"days left", open:"no end date", enter:"Enter your start date to play.",
         why:"Why don't you submit your resignation now?", whyPh:"Write your honest answer. Read it again next week.",
         since:"From your start date until today", days:"days", lessons:"lessons you could learn", skills:"skills you could try",
-        estNote:"Estimate: one thing a day. Tick what you actually did.", lessonsTitle:"📚 Lessons", skillsTitle:"🛠 Skills",
+        estNote:"Taken from the cards the bot really sent. Tick what you actually did.", lessonsTitle:"📚 Lessons", skillsTitle:"🛠 Skills",
         history:"Telegram bot history", lesson:"Lesson", skill:"New skill", question:"Why isn't today the end date?", ph:"Your answer (saved on this device)" },
 };
 const ls = {
@@ -138,7 +138,14 @@ const hasChosen = () => ls.get("ll.mode", null) !== null;
 const mode = () => ls.get("ll.mode", "owner");
 const guestDates = () => ls.get("ll.dates", { start: "", end: "" });
 const dates = () => mode() === "owner" ? { start: cfg.start_date || "", end: cfg.end_date || "" } : guestDates();
-const pickN = (items, n) => items.slice(0, Math.max(0, Math.min(n, items.length)));
+// Lessons or skills from the real cards inside the current start/end dates, newest first, repeats dropped.
+function cardItems(kind) {
+  const d = dates(), seen = new Set();
+  return [...days].reverse().map(day => cards[day])
+    .filter(c => c && c.date >= d.start && (!d.end || c.date <= d.end))
+    .map(c => ({ ...c[kind], date: c.date }))
+    .filter(it => !seen.has(it.en) && seen.add(it.en));
+}
 
 function applyText() {
   document.documentElement.lang = lang;
@@ -160,13 +167,13 @@ function renderCounter() {
   return n;
 }
 
-function renderChecklist(id, items, n, key) {
+function renderChecklist(id, items, key) {
   const done = ls.get("ll.done", {});
   const ul = $(id); ul.innerHTML = "";
-  pickN(items, n).forEach((it, i) => {
-    const k = `${key}${i}`, li = document.createElement("li");
+  items.forEach(it => {
+    const k = `${key}:${it.en}`, li = document.createElement("li");
     li.className = done[k] ? "done" : "";
-    li.innerHTML = `<input type="checkbox" ${done[k] ? "checked" : ""}><div><b>${esc(it.topic || it.name)}</b><br>${esc(it[lang])}</div>`;
+    li.innerHTML = `<input type="checkbox" ${done[k] ? "checked" : ""}><div><b>${esc(it.topic || it.name)}</b> <span class="note">${esc(it.date)}</span><br>${esc(it[lang])}</div>`;
     li.querySelector("input").onchange = e => { ls.set("ll.done", { ...ls.get("ll.done", {}), [k]: e.target.checked }); li.className = e.target.checked ? "done" : ""; };
     ul.appendChild(li);
   });
@@ -175,10 +182,11 @@ function renderChecklist(id, items, n, key) {
 function renderPersonal(n) {
   if (n === null) return;
   $("sDays").textContent = n;
-  $("sLessons").textContent = pickN(lessons, n).length;
-  $("sSkills").textContent = pickN(skills, n).length;
-  renderChecklist("lessonList", lessons, n, "l");
-  renderChecklist("skillList", skills, n, "s");
+  const cardLessons = cardItems("lesson"), cardSkills = cardItems("skill");
+  $("sLessons").textContent = cardLessons.length;
+  $("sSkills").textContent = cardSkills.length;
+  renderChecklist("lessonList", cardLessons, "l");
+  renderChecklist("skillList", cardSkills, "s");
   $("why").value = ls.get("ll.why", "");
 }
 
@@ -243,6 +251,16 @@ function saveDialog() {
   render();
 }
 
+// Ticks used to be keyed by position in the static lists ("l3"); re-key them by item text so they survive.
+function migrateTicks() {
+  const old = ls.get("ll.done", {});
+  if (!Object.keys(old).some(k => /^[ls]\d+$/.test(k))) return;
+  ls.set("ll.done", Object.fromEntries(Object.entries(old).map(([k, v]) => {
+    const m = /^([ls])(\d+)$/.exec(k), it = m && (m[1] === "l" ? lessons : skills)[+m[2]];
+    return it ? [`${m[1]}:${it.en}`, v] : [k, v];
+  })));
+}
+
 async function getJson(url) {
   const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
@@ -252,9 +270,11 @@ async function getJson(url) {
 async function init() {
   try { [cfg, lessons, skills] = await Promise.all([getJson("config.json"), getJson("lessons.json"), getJson("skills.json")]); } catch (e) { console.error(e); }
   try { days = await getJson("data/index.json"); } catch { days = []; }
-  const recent = days.slice(-30);
+  // shortcut: one request per card, switch to a single aggregate file when history passes a few hundred days
+  const recent = days;
   await Promise.all(recent.map(async d => { try { cards[d] = await getJson(`data/${d}.json`); } catch (e) { console.error(e); } }));
   selected = recent[recent.length - 1] || null;
+  migrateTicks();
   $("lang").onclick = () => { lang = lang === "vi" ? "en" : "vi"; ls.set("ll.lang", lang); render(); };
   $("change").onclick = openDialog;
   document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = syncDialog);
