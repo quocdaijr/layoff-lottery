@@ -3,6 +3,7 @@ import functools
 import http.server
 import json
 import shutil
+import sys
 import tempfile
 import threading
 import unittest
@@ -63,13 +64,20 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class QuietServer(http.server.ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # a closing browser resets requests still in flight; anything else is a real server error
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 @unittest.skipUnless(sync_playwright, "playwright not installed")
 class WebTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         build_site(Path(cls.tmp.name))
-        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=cls.tmp.name))
+        cls.server = QuietServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=cls.tmp.name))
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.server.server_address[1]}/index.html"
         cls.pw = sync_playwright().start()
