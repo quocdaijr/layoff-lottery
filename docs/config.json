@@ -3,6 +3,7 @@
   "end_date": null,
   "timezone": "Asia/Ho_Chi_Minh",
   "question_chance": 0.3,
+  "gemini_models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"],
   "owner": {
     "name": "Nguyễn Quốc Đại",
     "role": "Senior Backend Software Engineer",
