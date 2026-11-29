@@ -12,3 +12,6 @@ Setup:
    fail, the card falls back to the static json lists.
 
 Local: `python -m unittest` · `python daily.py --dry-run`
+
+`test_web.py` drives `docs/index.html` in Chrome against fixture cards. It needs `pip install playwright`
+and is skipped without it; CI always runs it.
