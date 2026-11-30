@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "day_n": 169,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2cjr7j.jpg",
+    "vi": "Co dong vien canh bao cat giam chi phi: Thuc hien sa thai nhan su. Do la mot ky su backend?",
+    "en": "Management warning about cost cutting: executing layoffs. Is this a backend engineer?"
+  },
+  "lesson": {
+    "topic": "Database Indexing",
+    "vi": "Index giup tim kiem nhanh hon nhung lam cham toc do ghi nhu INSERT, UPDATE va DELETE vi he thodt phai cap nhat cay index. Hay can nhac ky so luong index tren cac bang co tan suat ghi cao de tranh qua tai.",
+    "en": "Indexes speed up reads but slow down writes like INSERT, UPDATE, and DELETE because the database must update the index tree. Carefully consider the number of indexes on tables with high write volume to prevent performance bottlenecks."
+  },
+  "skill": {
+    "name": "Analyze slow queries",
+    "vi": "Tim mot cau truy van cham nhat trong ung dung cua ban hom nay va chay lenh EXPLAIN de xem no co dang quet toan bo bang hay khong.",
+    "en": "Find the slowest query in your application today and run the EXPLAIN command to see if it is performing a full table scan."
+  },
+  "ask_question": false
+}
