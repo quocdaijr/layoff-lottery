@@ -2,7 +2,7 @@ name: daily card
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 08:00 Asia/Ho_Chi_Minh
+    - cron: "23 0 * * *"   # 07:23 Asia/Ho_Chi_Minh, off the hour: GitHub delays top-of-hour schedules
   workflow_dispatch:
     inputs:
       dry_run:
