@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "day_n": 170,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/bwu6w.jpg",
+    "vi": "Server công ty sắp sập rồi, c'mon làm gì đi chứ",
+    "en": "Production is about to go down, c'mon do something"
+  },
+  "lesson": {
+    "topic": "Rate Limiting",
+    "vi": "Rate limiting bảo vệ hệ thống backend khỏi bị quá tải hoặc tấn công DDoS bằng cách giới hạn số lượng request từ một IP hoặc user trong một khoảng thời gian. Thuật toán Token Bucket là lựa chọn phổ biến vì nó cho phép burst traffic ngắn hạn mà vẫn kiểm soát được tốc độ trung bình. Triển khai rate limiting ở API Gateway hoặc bằng Redis giúp tiết kiệm tài nguyên cho các service phía sau.",
+    "en": "Rate limiting protects backend systems from overload or DDoS attacks by restricting requests from a specific IP or user within a timeframe. The Token Bucket algorithm is popular because it allows short traffic bursts while controlling the average rate. Implementing rate limiting at the API Gateway or using Redis saves resources for downstream services."
+  },
+  "skill": {
+    "name": "Add rate limiter",
+    "vi": "Viết một middleware giới hạn 10 request mỗi phút cho một API công khai bằng Redis hoặc bộ nhớ trong của ứng dụng.",
+    "en": "Write a middleware that limits requests to 10 per minute for a public API using Redis or in-memory storage."
+  },
+  "ask_question": false
+}
