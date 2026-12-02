@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "day_n": 172,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/hmt3v.jpg",
+    "vi": "Nhìn tôi này, tôi là người duy nhất hiểu hệ thống legacy do ông sếp cũ đã nghỉ việc viết.",
+    "en": "Look at me, I am the only one who understands the legacy system written by the ex-tech lead who left."
+  },
+  "lesson": {
+    "topic": "Database Connection Pooling",
+    "vi": "Connection pool giúp tái sử dụng các kết nối cơ sở dữ liệu thay vì tạo mới liên tục tốn kém chi phí bắt tay TCP và xác thực. Cần cấu hình kích thước pool phù hợp với số luồng ứng dụng và giới hạn của cơ sở dữ liệu để tránh quá tải.",
+    "en": "Connection pools reuse database connections instead of creating new ones constantly, which avoids expensive TCP handshakes and authentication overhead. Configure the pool size to match your application threads and database limits to prevent overload."
+  },
+  "skill": {
+    "name": "Audit connection pool settings",
+    "vi": "Kiểm tra cấu hình max connections và idle timeout trong ứng dụng backend của bạn để đảm bảo không bị rò rỉ kết nối.",
+    "en": "Check your backend application's max connections and idle timeout configurations to ensure there are no connection leaks."
+  },
+  "ask_question": false
+}
