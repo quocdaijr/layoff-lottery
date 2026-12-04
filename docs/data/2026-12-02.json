@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "day_n": 171,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/hlmst.jpg",
+    "vi": "Nhìn vào lịch làm việc đi. Tôi là thuyền trưởng giữ chỗ ngồi này bây giờ.",
+    "en": "Look at the calendar. I am the retention captain now."
+  },
+  "lesson": {
+    "topic": "Idempotency Keys",
+    "vi": "Khóa bất biến (Idempotency Key) đảm bảo các yêu cầu mạng lặp lại không tạo ra các thao tác trùng lặp trong hệ thống phân tán. Bằng cách bao gồm một mã định danh duy nhất do máy khách tạo ra trong tiêu đề yêu cầu, phía backend có thể an toàn thử lại các giao dịch thất bại.",
+    "en": "Idempotency keys ensure repeated network requests do not trigger duplicate operations in distributed systems. By including a client-generated unique identifier in the request headers, the backend can safely retry failed transactions without side effects."
+  },
+  "skill": {
+    "name": "Add idempotency header",
+    "vi": "Thêm tiêu đề idempotency vào một trong các điểm cuối API tạo dữ liệu của bạn để xử lý các yêu cầu trùng lặp an toàn hơn.",
+    "en": "Add an idempotency header to one of your data-mutating API endpoints to handle duplicate requests safely."
+  },
+  "ask_question": false
+}
