@@ -254,6 +254,19 @@ class Main(unittest.TestCase):
         self.run_main("2026-10-03")
         self.assertEqual(self.sent, [])
 
+    def test_date_flag_backfills_a_missed_day(self):
+        self.run_main("2026-10-04")
+        self.sent.clear()
+        self.assertEqual(self.run_main("2026-10-05", "--date=2026-10-03"), 0)
+        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))["day_n"], 3)
+        self.assertEqual(json.loads((self.data / "index.json").read_text(encoding="utf-8")), ["2026-10-03", "2026-10-04"])
+
+    def test_date_flag_rejects_future_and_malformed_dates(self):
+        for bad in ("2026-10-06", "02/10/2026", ""):
+            self.assertEqual(self.run_main("2026-10-05", f"--date={bad}"), 1)
+        self.assertEqual((self.sent, self.files()), ([], []))
+
     def test_before_the_start_date_does_nothing(self):
         self.assertEqual(self.run_main("2026-09-30"), 0)
         self.assertEqual((self.sent, self.files()), ([], []))

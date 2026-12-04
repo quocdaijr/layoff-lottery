@@ -223,6 +223,16 @@ def main(argv):
     dry = "--dry-run" in argv
     cfg = load("docs/config.json")
     today = datetime.now(ZoneInfo(cfg["timezone"])).date()
+    backfill = next((a.split("=", 1)[1] for a in argv if a.startswith("--date=")), None)
+    if backfill is not None:  # resend a day GitHub's scheduler skipped
+        try:
+            wanted = date.fromisoformat(backfill)
+        except ValueError:
+            wanted = None
+        if wanted is None or wanted > today:
+            print(f"--date must be YYYY-MM-DD and not after {today}, got {backfill!r}", file=sys.stderr)
+            return 1
+        today = wanted
     existing = {p.name for p in DATA.glob("*.json")} if DATA.exists() else set()
     ph = phase(cfg, today, existing)
     if ph in ("before", "done"):
