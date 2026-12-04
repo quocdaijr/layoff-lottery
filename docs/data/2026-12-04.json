@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "day_n": 173,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/44eggm.png",
+    "vi": "Lương về tài khoản công ty? Không, lương về tài khoản của chúng ta.",
+    "en": "Your company salary? No, our company salary."
+  },
+  "lesson": {
+    "topic": "Distributed Locking",
+    "vi": "Khi nhiều tiến trình tranh chấp một tài nguyên trong hệ thống phân tán, cơ chế khóa như Redis Redlock giúp ngăn chặn xung đột dữ liệu. Hãy cẩn thận với thời gian hết hạn của khóa vì nó có thể dẫn đến việc khóa bị giải phóng sớm khi tiến trình vẫn đang chạy.",
+    "en": "When multiple processes contend for a resource in a distributed system, locking mechanisms like Redis Redlock prevent data corruption. Be careful with lock expiration times, as they can cause locks to release prematurely while a process is still running."
+  },
+  "skill": {
+    "name": "Implement Redis lock",
+    "vi": "Viết một đoạn mã nhỏ sử dụng Redis SET NX PX để tạo khóa phân tán với thời gian sống ngắn cho một tác vụ giả định.",
+    "en": "Write a small snippet using Redis SET NX PX to implement a short-lived distributed lock for a mock task."
+  },
+  "ask_question": false
+}
