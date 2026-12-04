@@ -11,6 +11,9 @@ Setup:
    generated fresh on a trending imgflip template. Models in `gemini_models` are tried in order; if all
    fail, the card falls back to the static json lists.
 
+Missed a day (GitHub sometimes drops a scheduled run)? Run the `daily card` workflow by hand with
+`date` set to that day, or `python daily.py --date=YYYY-MM-DD`.
+
 Local: `python -m unittest` · `python daily.py --dry-run`
 
 `test_web.py` drives `docs/index.html` in Chrome against fixture cards. It needs `pip install playwright`
