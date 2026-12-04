@@ -2,7 +2,9 @@ name: daily card
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 08:00 Asia/Ho_Chi_Minh
+    # GitHub ran the single daily schedule up to 21h late and skipped 2026-12-02 entirely.
+    # daily.py skips when today's card exists, so retry every 3h: 07:23..22:23 Asia/Ho_Chi_Minh.
+    - cron: "23 0-15/3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,4 +38,4 @@ jobs:
           git config user.name "layoff-lottery bot"
           git config user.email "bot@users.noreply.github.com"
           git add docs/data
-          git diff --cached --quiet || (git commit -m "card: $(date -u +%F)" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "card: $(TZ=Asia/Ho_Chi_Minh date +%F)" && git pull --rebase && git push)
