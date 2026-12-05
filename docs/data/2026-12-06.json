@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "day_n": 175,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/26jxvz.jpg",
+    "vi": "Pha 1: Giữ nguyên mã nguồn cũ không chạm vào. Pha 2: Không ai tìm thấy lỗi trong nhiều tháng. Pha 3: Hệ thống sập khi bạn đang nghỉ phép. Pha 4: Hệ thống sập khi bạn đang nghỉ phép?",
+    "en": "Step 1: Leave old legacy code untouched. Step 2: Nobody finds any bugs for months. Step 3: The system crashes while you are on PTO. Step 4: The system crashes while you are on PTO?"
+  },
+  "lesson": {
+    "topic": "Graceful Degradation",
+    "vi": "Hệ thống phân tán cần được thiết kế để suy giảm tính năng thay vì sập toàn bộ khi phụ thuộc gặp sự cố. Ví dụ, nếu dịch vụ gợi ý sản phẩm chết, trang chủ vẫn phải hiển thị danh sách sản phẩm cơ bản thay vì báo lỗi 500. Điều này bảo vệ trải nghiệm người dùng cốt lõi trong lúc hạ tầng chịu tải.",
+    "en": "Distributed systems should be designed to degrade gracefully rather than fail entirely when a dependency goes down. For instance, if the recommendation service dies, the homepage must still display a basic product list instead of throwing a 500 error. This protects the core user experience while infrastructure struggles."
+  },
+  "skill": {
+    "name": "Add fallback response",
+    "vi": "Viết một khối try-catch quanh một lệnh gọi API phụ thuộc ngoài và trả về dữ liệu tĩnh mặc định nếu nó thất bại.",
+    "en": "Write a try-catch block around an external dependency API call and return default static data if it fails."
+  },
+  "ask_question": false
+}
