@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "day_n": 174,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3lmzyx.jpg",
+    "vi": "Hoặc là tối ưu hóa câu lệnh SQL chậm nhất hệ thống, hoặc là rút 25 lá bài.",
+    "en": "Either optimize the slowest SQL query in the system, or draw 25 cards."
+  },
+  "lesson": {
+    "topic": "Database Sharding",
+    "vi": "Sharding cơ sở dữ liệu chia nhỏ các bảng lớn thành các phân vùng nhỏ hơn trên nhiều máy chủ để giải quyết nút thắt cổ chai về dung lượng và hiệu năng ghi. Cần chọn một khóa sharding (sharding key) phân phối đều dữ liệu để tránh tình trạng hot spot, nơi một nút gánh phần lớn tải.",
+    "en": "Database sharding splits large tables into smaller partitions across multiple servers to solve storage and write bottlenecks. Choosing a sharding key that distributes data evenly is critical to prevent hot spots where a single node handles most of the load."
+  },
+  "skill": {
+    "name": "Map database sharding key",
+    "vi": "Xác định bảng lớn nhất trong cơ sở dữ liệu của bạn và chọn một cột tiềm năng làm khóa sharding nếu cần mở rộng quy mô trong tương lai.",
+    "en": "Identify the largest table in your database and evaluate a potential column as a sharding key if scaling becomes necessary."
+  },
+  "ask_question": false
+}
