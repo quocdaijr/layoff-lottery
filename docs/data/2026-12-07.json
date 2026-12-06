@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "day_n": 176,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2odckz.jpg",
+    "vi": "Đánh dấu an toàn khỏi lời mời họp 'Trao đổi nhanh' lúc 9 giờ sáng có đính kèm HR.",
+    "en": "Marked safe from a 9 AM 'Quick Chat' calendar invite with HR on the guest list."
+  },
+  "lesson": {
+    "topic": "Explicit Timeouts",
+    "vi": "Đừng bao giờ tin vào timeout mặc định của HTTP client, vì nhiều thư viện để mặc định là chờ vô tận. Khi một service phía sau bị treo, việc thiếu timeout sẽ giữ chặt các worker thread cho đến khi toàn bộ hệ thống của bạn cạn kiệt bộ nhớ hoặc kết nối. Hãy luôn cấu hình rõ ràng connect timeout và read timeout dựa trên SLA của endpoint.",
+    "en": "Never rely on default HTTP client timeouts, because many libraries default to waiting forever. When an upstream service hangs, missing timeouts tie up worker threads until your entire service runs out of memory or connections. Always set explicit connect and read timeouts based on your endpoint's SLA."
+  },
+  "skill": {
+    "name": "Audit HTTP timeouts",
+    "vi": "Tìm kiếm trong codebase các lệnh gọi HTTP hoặc RPC ra bên ngoài và kiểm tra xem chúng đã được cấu hình timeout rõ ràng chưa. Hãy thêm giá trị connect và read timeout hợp lý cho ít nhất một client đang bị bỏ trống hôm nay.",
+    "en": "Search your codebase for outgoing HTTP or RPC client calls and check whether explicit timeouts are configured. Add sensible connect and read timeout values to at least one unprotected client today."
+  },
+  "ask_question": false
+}
