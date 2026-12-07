@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "day_n": 177,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3pdf2w.png",
+    "vi": "Tôi một lần nữa đề nghị các nhà tuyển dụng ghi rõ mức lương trước khi hẹn bốn vòng phỏng vấn.",
+    "en": "I am once again asking recruiters to include the salary range before scheduling four interviews."
+  },
+  "lesson": {
+    "topic": "Cursor Pagination",
+    "vi": "Phân trang bằng offset (LIMIT và OFFSET) ngày càng chậm khi số trang tăng lên vì cơ sở dữ liệu vẫn phải quét và bỏ qua toàn bộ các dòng trước đó. Phân trang bằng cursor dùng một cột duy nhất có đánh chỉ mục như ID hoặc mốc thời gian để nhảy thẳng đến phần dữ liệu tiếp theo với tốc độ ổn định. Cách này cũng tránh bị trùng hoặc sót bản ghi khi có dữ liệu mới được thêm vào lúc người dùng đang cuộn trang.",
+    "en": "Offset pagination (LIMIT and OFFSET) gets slower as page numbers grow because the database must still scan and discard all preceding rows. Cursor pagination uses a unique, indexed column like an ID or timestamp to jump directly to the next slice in constant time. It also prevents duplicate or skipped items when new records are inserted while a user is scrolling."
+  },
+  "skill": {
+    "name": "Audit paginated endpoints",
+    "vi": "Kiểm tra một endpoint trả về danh sách trong codebase của bạn đang dùng OFFSET hoặc số trang trên một bảng dữ liệu ngày càng lớn. Đo độ trễ của nó ở trang 1000 và phác thảo cách chuyển sang phân trang bằng cursor dựa trên ID và mốc thời gian đã đánh chỉ mục.",
+    "en": "Check one list endpoint in your codebase that uses OFFSET or page numbers on a growing table. Measure its latency at page 1000 and sketch how to switch it to cursor-based pagination using an indexed ID and timestamp."
+  },
+  "ask_question": false
+}
