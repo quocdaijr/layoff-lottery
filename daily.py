@@ -27,7 +27,7 @@ GEMINI_PASSES = 2  # free tier often answers 503 "high demand" on several models
 RETRY_WAIT_S = 20
 MAX_CAPTION = 400  # vi + en captions together must fit Telegram's 1024-char photo caption
 MAX_TEXT = 700
-EARLIEST_SCHEDULED_HOUR = 7  # GitHub runs cron hours late; never let one post a card at night
+EARLIEST_SCHEDULED_HOUR = 12  # card goes out at midday; GitHub runs cron hours late, never let one post early
 SHAPE = {"meme": ("vi", "en"), "lesson": ("topic", "vi", "en"), "skill": ("name", "vi", "en")}
 PROMPT = """You write one daily card for "Layoff Lottery": a backend software engineer counts each day still employed and uses it to become harder to lay off.
 Return only JSON with exactly this shape:
