@@ -12,7 +12,7 @@ Setup:
    fail, the card falls back to the static json lists.
 
 On-time send: GitHub's cron drops most runs and runs the rest hours late, so it is only a backup
-(it never posts before 07:00). For an exact time, add a free cron-job.org job at 08:00 Asia/Ho_Chi_Minh:
+(it never posts before 12:00). For an exact time, add a free cron-job.org job at 12:00 Asia/Ho_Chi_Minh:
 - `POST https://api.github.com/repos/<owner>/layoff-lottery/actions/workflows/daily.yml/dispatches`
 - headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`; body `{"ref":"main"}`
 - token: a fine-grained PAT for this repo only, permission Actions: read and write. Keep it only on cron-job.org.

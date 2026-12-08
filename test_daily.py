@@ -267,14 +267,14 @@ class Main(unittest.TestCase):
             self.assertEqual(self.run_main("2026-10-05", f"--date={bad}"), 1)
         self.assertEqual((self.sent, self.files()), ([], []))
 
-    def test_scheduled_run_before_7am_sends_nothing(self):
+    def test_scheduled_run_before_noon_sends_nothing(self):
         os.environ["GITHUB_EVENT_NAME"] = "schedule"
-        self.assertEqual(self.run_main("2026-10-03T03:00"), 0)
+        self.assertEqual(self.run_main("2026-10-03T11:59"), 0)
         self.assertEqual((self.sent, self.files()), ([], []))
 
-    def test_scheduled_run_after_7am_and_dispatch_at_night_send_the_card(self):
+    def test_scheduled_run_after_noon_and_dispatch_at_night_send_the_card(self):
         os.environ["GITHUB_EVENT_NAME"] = "schedule"
-        self.run_main("2026-10-03T08:00")
+        self.run_main("2026-10-03T12:00")
         os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
         self.run_main("2026-10-04T03:00")
         self.assertEqual(self.sent, ["sendPhoto", "sendMessage"] * 2)
