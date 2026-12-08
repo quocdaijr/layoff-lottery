@@ -27,6 +27,7 @@ GEMINI_PASSES = 2  # free tier often answers 503 "high demand" on several models
 RETRY_WAIT_S = 20
 MAX_CAPTION = 400  # vi + en captions together must fit Telegram's 1024-char photo caption
 MAX_TEXT = 700
+EARLIEST_SCHEDULED_HOUR = 7  # GitHub runs cron hours late; never let one post a card at night
 SHAPE = {"meme": ("vi", "en"), "lesson": ("topic", "vi", "en"), "skill": ("name", "vi", "en")}
 PROMPT = """You write one daily card for "Layoff Lottery": a backend software engineer counts each day still employed and uses it to become harder to lay off.
 Return only JSON with exactly this shape:
@@ -222,8 +223,12 @@ def rebuild_index():
 def main(argv):
     dry = "--dry-run" in argv
     cfg = load("docs/config.json")
-    today = datetime.now(ZoneInfo(cfg["timezone"])).date()
+    now = datetime.now(ZoneInfo(cfg["timezone"]))
+    today = now.date()
     backfill = next((a.split("=", 1)[1] for a in argv if a.startswith("--date=")), None)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and backfill is None and now.hour < EARLIEST_SCHEDULED_HOUR:
+        print(f"{today}: scheduled run before {EARLIEST_SCHEDULED_HOUR:02d}:00, skipping")
+        return 0
     if backfill is not None:  # resend a day GitHub's scheduler skipped
         try:
             wanted = date.fromisoformat(backfill)
