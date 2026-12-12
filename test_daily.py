@@ -1,7 +1,9 @@
 import contextlib
+import html
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -64,32 +66,44 @@ class Phase(unittest.TestCase):
         self.assertEqual(daily.phase(OPEN, date(2027, 5, 1), set()), "active")
 
 
+def make_card(lesson_vi="lv", skill_vi="sv", ask=True, total=31):
+    return daily.build_card(
+        today=date(2026, 10, 27), day_n=27, total_days=total,
+        meme={"url": "u", "vi": "mv", "en": "me"},
+        lesson={"topic": "SQL", "vi": lesson_vi, "en": "le"},
+        skill={"name": "X", "vi": skill_vi, "en": "se"},
+        ask_question=ask,
+    )
+
+
+def tg_len(text):
+    """Visible length as Telegram counts it: UTF-16 units after HTML is parsed."""
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)).encode("utf-16-le")) // 2
+
+
 class Render(unittest.TestCase):
-    def test_bilingual_with_question(self):
-        card = daily.build_card(
-            today=date(2026, 10, 27), day_n=27, total_days=31,
-            meme={"url": "u", "vi": "mv", "en": "me"},
-            lesson={"topic": "SQL", "vi": "lv", "en": "le"},
-            skill={"name": "X", "vi": "sv", "en": "se"},
-            ask_question=True,
-        )
-        text = daily.render_telegram(card)
-        for needle in ("27/31", "lv", "le", "sv", "se", daily.QUESTION_VI, daily.QUESTION_EN):
+    def test_one_vietnamese_caption_with_meme_lesson_skill_and_question(self):
+        text = daily.render_telegram(make_card())
+        for needle in ("mv", "27/31", "SQL", "lv", "sv", daily.QUESTION_VI):
             self.assertIn(needle, text)
+        for english in ("me", "le", "se", "survived"):
+            self.assertNotIn(english, text)
 
     def test_open_ended_counter_has_no_total(self):
-        card = daily.build_card(
-            today=date(2026, 10, 27), day_n=27, total_days=None,
-            meme={"url": "u", "vi": "mv", "en": "me"},
-            lesson={"topic": "SQL", "vi": "lv", "en": "le"},
-            skill={"name": "X", "vi": "sv", "en": "se"},
-            ask_question=False,
-        )
+        card = make_card(ask=False, total=None)
         text = daily.render_telegram(card)
         self.assertEqual(daily.counter(card, "vi"), "Ngày 27")
-        self.assertEqual(daily.counter(card, "en"), "Day 27")
         self.assertNotIn("27/", text)
-        self.assertNotIn(daily.QUESTION_EN, text)
+        self.assertNotIn(daily.QUESTION_VI, text)
+
+    def test_model_text_is_html_escaped(self):
+        self.assertIn("a &lt;b&gt; &amp; c", daily.render_telegram(make_card(lesson_vi="a <b> & c")))
+
+    def test_long_texts_are_cut_to_fit_the_photo_caption(self):
+        text = daily.render_telegram(make_card(lesson_vi="Đ" * 700, skill_vi="🙂" * 700))
+        self.assertLessEqual(tg_len(text), daily.CAPTION_LIMIT)
+        self.assertIn("SQL", text)
+        self.assertIn("…", text)
 
 
 GOOD = {
@@ -226,9 +240,9 @@ class Main(unittest.TestCase):
     def files(self):
         return sorted(p.name for p in self.data.glob("*.json")) if self.data.exists() else []
 
-    def test_active_day_saves_the_card_and_sends_photo_then_text(self):
+    def test_active_day_saves_the_card_and_sends_one_photo(self):
         self.assertEqual(self.run_main("2026-10-03"), 0)
-        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(self.sent, ["sendPhoto"])
         self.assertEqual(self.files(), ["2026-10-03.json", "index.json"])
         card = json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))
         self.assertEqual((card["day_n"], card["total_days"], card["lesson"]), (3, None, GOOD["lesson"]))
@@ -258,7 +272,7 @@ class Main(unittest.TestCase):
         self.run_main("2026-10-04")
         self.sent.clear()
         self.assertEqual(self.run_main("2026-10-05", "--date=2026-10-03"), 0)
-        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(self.sent, ["sendPhoto"])
         self.assertEqual(json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))["day_n"], 3)
         self.assertEqual(json.loads((self.data / "index.json").read_text(encoding="utf-8")), ["2026-10-03", "2026-10-04"])
 
@@ -286,7 +300,7 @@ class Main(unittest.TestCase):
         self.run_main("2026-10-03T12:00")
         os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
         self.run_main("2026-10-04T03:00")
-        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"] * 2)
+        self.assertEqual(self.sent, ["sendPhoto"] * 2)
 
     def test_before_the_start_date_does_nothing(self):
         self.assertEqual(self.run_main("2026-09-30"), 0)
@@ -306,11 +320,11 @@ class Main(unittest.TestCase):
         self.run_main("2026-10-03")
         with mock.patch.object(daily, "dry_send") as preview:
             self.run_main("2026-10-03", "--dry-run")
-        self.assertEqual([call.args[1] for call in preview.call_args_list], ["sendPhoto", "sendMessage"])
+        self.assertEqual([call.args[1] for call in preview.call_args_list], ["sendPhoto"])
 
     def test_end_date_sends_the_last_card_and_the_final_message_once(self):
         self.assertEqual(self.run_main("2026-10-05", end="2026-10-05"), 0)
-        self.assertEqual(self.sent, ["sendPhoto", "sendMessage", "sendMessage"])
+        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
         self.assertEqual(self.files(), ["2026-10-05.json", "final.json", "index.json"])
         self.assertEqual(json.loads((self.data / "2026-10-05.json").read_text(encoding="utf-8"))["total_days"], 5)
         self.sent.clear()

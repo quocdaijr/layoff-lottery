@@ -1,7 +1,8 @@
 # Layoff Lottery
 
 Every day still employed is a lottery ticket. A GitHub Action posts a daily card
-(meme + one lesson + one skill nudge, vi + en) to Telegram and to a static page.
+(meme + one lesson + one skill nudge) to Telegram as one photo with a Vietnamese caption,
+and to a static page in vi + en.
 
 Setup:
 1. Repo secrets: `TELEGRAM_BOT_TOKEN` (from @BotFather), `TELEGRAM_CHAT_ID` (your chat with the bot).
