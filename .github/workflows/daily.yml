@@ -3,8 +3,8 @@ name: daily card
 on:
   schedule:
     # Backup only: GitHub drops most of these and runs the rest hours late. The on-time send is an
-    # external cron calling workflow_dispatch (see README). daily.py skips a card that exists and
-    # scheduled runs before 12:00 Asia/Ho_Chi_Minh, so retry 12:23..21:23 there.
+    # external cron calling workflow_dispatch (see README). daily.py skips a card that exists, and a
+    # scheduled run before 12:00 Asia/Ho_Chi_Minh sends yesterday's card if it is missing.
     - cron: "23 5-14/3 * * *"
   workflow_dispatch:
     inputs:
