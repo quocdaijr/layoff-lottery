@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "day_n": 181,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/gtj5t.jpg",
+    "vi": "Bạn được sa thải, bạn được sa thải, tất cả mọi người đều được sa thải",
+    "en": "You get a layoff, you get a layoff, everybody gets a layoff"
+  },
+  "lesson": {
+    "topic": "Idempotent Consumer",
+    "vi": "Trong hệ thống hướng sự kiện, các message có thể bị gửi trùng lặp do mạng hoặc retry. Người tiêu dùng cần được thiết kế theo dạng idempotent, nghĩa là xử lý cùng một message nhiều lần nhưng chỉ cho ra một kết quả duy nhất. Hãy lưu trữ message ID đã xử lý vào database với khóa duy nhất hoặc dùng cơ chế CAS.",
+    "en": "In event-driven systems, messages can be delivered multiple times due to network retries. Consumers must be designed to be idempotent, meaning processing the same message multiple times yields the same state. Store processed message IDs with a unique constraint or use compare-and-swap."
+  },
+  "skill": {
+    "name": "Add message deduplication check",
+    "vi": "Viết một hàm kiểm tra message ID trong cache hoặc DB trước khi xử lý để tránh trùng lặp.",
+    "en": "Write a function to check message IDs in cache or DB before processing to prevent duplicates."
+  },
+  "ask_question": false
+}
