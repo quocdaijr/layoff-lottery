@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-11",
+  "day_n": 180,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2xscjb.png",
+    "vi": "Đợi đã, tụi bây có việc làm và còn được trả lương mỗi ngày à?",
+    "en": "Wait, you guys are getting a job and getting paid every day?"
+  },
+  "lesson": {
+    "topic": "Circuit Breaker",
+    "vi": "Mẫu thiết kế Circuit Breaker giúp hệ thống ngăn chặn việc gọi liên tục đến một dịch vụ đang gặp sự cố, tránh làm sập lan truyền. Khi một lượng ngưỡng yêu cầu thất bại, mạch sẽ ngắt và trả về lỗi hoặc phản hồi dự phòng ngay lập tức mà không chờ đợi hết thời gian chờ.",
+    "en": "The Circuit Breaker pattern prevents a system from repeatedly calling a failing downstream service, preventing cascading failures. Once a threshold of requests fails, the circuit trips and immediately returns an error or fallback response without waiting for timeouts."
+  },
+  "skill": {
+    "name": "Configure a circuit breaker",
+    "vi": "Thêm một thư viện Circuit Breaker vào một gọi API ngoài trong dự án của bạn và cấu hình giới hạn thời gian chờ.",
+    "en": "Add a circuit breaker library to one external API call in your project and configure failure thresholds and timeouts."
+  },
+  "ask_question": false
+}
