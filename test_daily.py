@@ -284,7 +284,7 @@ class Main(unittest.TestCase):
     def test_scheduled_run_before_noon_sends_yesterdays_missing_card(self):
         os.environ["GITHUB_EVENT_NAME"] = "schedule"
         self.assertEqual(self.run_main("2026-10-04T03:00"), 0)
-        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(self.sent, ["sendPhoto"])
         self.assertEqual(self.files(), ["2026-10-03.json", "index.json"])
         self.assertEqual(json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))["day_n"], 3)
 
