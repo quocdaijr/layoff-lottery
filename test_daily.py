@@ -267,10 +267,19 @@ class Main(unittest.TestCase):
             self.assertEqual(self.run_main("2026-10-05", f"--date={bad}"), 1)
         self.assertEqual((self.sent, self.files()), ([], []))
 
-    def test_scheduled_run_before_noon_sends_nothing(self):
+    def test_scheduled_run_before_noon_sends_yesterdays_missing_card(self):
         os.environ["GITHUB_EVENT_NAME"] = "schedule"
-        self.assertEqual(self.run_main("2026-10-03T11:59"), 0)
-        self.assertEqual((self.sent, self.files()), ([], []))
+        self.assertEqual(self.run_main("2026-10-04T03:00"), 0)
+        self.assertEqual(self.sent, ["sendPhoto", "sendMessage"])
+        self.assertEqual(self.files(), ["2026-10-03.json", "index.json"])
+        self.assertEqual(json.loads((self.data / "2026-10-03.json").read_text(encoding="utf-8"))["day_n"], 3)
+
+    def test_scheduled_run_before_noon_sends_nothing_when_yesterday_was_sent(self):
+        self.run_main("2026-10-03T12:00")
+        self.sent.clear()
+        os.environ["GITHUB_EVENT_NAME"] = "schedule"
+        self.assertEqual(self.run_main("2026-10-04T11:59"), 0)
+        self.assertEqual((self.sent, self.files()), ([], ["2026-10-03.json", "index.json"]))
 
     def test_scheduled_run_after_noon_and_dispatch_at_night_send_the_card(self):
         os.environ["GITHUB_EVENT_NAME"] = "schedule"

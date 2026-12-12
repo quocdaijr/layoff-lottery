@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -27,7 +27,7 @@ GEMINI_PASSES = 2  # free tier often answers 503 "high demand" on several models
 RETRY_WAIT_S = 20
 MAX_CAPTION = 400  # vi + en captions together must fit Telegram's 1024-char photo caption
 MAX_TEXT = 700
-EARLIEST_SCHEDULED_HOUR = 12  # card goes out at midday; GitHub runs cron hours late, never let one post early
+EARLIEST_SCHEDULED_HOUR = 12  # card goes out at midday; GitHub fires cron hours late, so an earlier run catches up yesterday
 SHAPE = {"meme": ("vi", "en"), "lesson": ("topic", "vi", "en"), "skill": ("name", "vi", "en")}
 PROMPT = """You write one daily card for "Layoff Lottery": a backend software engineer counts each day still employed and uses it to become harder to lay off.
 Return only JSON with exactly this shape:
@@ -227,8 +227,8 @@ def main(argv):
     today = now.date()
     backfill = next((a.split("=", 1)[1] for a in argv if a.startswith("--date=")), None)
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and backfill is None and now.hour < EARLIEST_SCHEDULED_HOUR:
-        print(f"{today}: scheduled run before {EARLIEST_SCHEDULED_HOUR:02d}:00, skipping")
-        return 0
+        today -= timedelta(days=1)  # today's card waits for noon; send yesterday's if it is missing
+        print(f"scheduled run before {EARLIEST_SCHEDULED_HOUR:02d}:00, acting for {today}")
     if backfill is not None:  # resend a day GitHub's scheduler skipped
         try:
             wanted = date.fromisoformat(backfill)
