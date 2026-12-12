@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "day_n": 178,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/21uy0f.jpg",
+    "vi": "Các bác còn tí link giới thiệu nội bộ nào nữa không cho em xin ít?",
+    "en": "Y'all got any more of those referral links?"
+  },
+  "lesson": {
+    "topic": "Graceful Shutdown",
+    "vi": "Khi Kubernetes hoặc trình quản lý tiến trình khởi động lại dịch vụ, nó sẽ gửi tín hiệu SIGTERM trước khi ép tắt. Nếu không xử lý SIGTERM, máy chủ sẽ ngắt ngang các yêu cầu đang chạy và làm dang dở các giao dịch cơ sở dữ liệu. Hãy luôn ngừng nhận kết nối mới trước, chờ các yêu cầu hiện tại xử lý xong rồi mới đóng nhóm kết nối cơ sở dữ liệu một cách sạch sẽ.",
+    "en": "When Kubernetes or a process manager restarts your service, it sends a SIGTERM signal before forcing a kill. Without handling SIGTERM, your server drops active requests mid-flight and leaves database transactions half-finished. Always stop accepting new connections first, wait for in-flight requests to finish, and close database pools cleanly."
+  },
+  "skill": {
+    "name": "Test graceful shutdown",
+    "vi": "Chạy máy chủ backend ở máy cá nhân, gửi một yêu cầu xử lý lâu rồi phát tín hiệu SIGTERM bằng lệnh kill -15. Kiểm tra xem yêu cầu đang chạy có hoàn tất và trả về kết quả hợp lệ trước khi tiến trình tắt hẳn hay không.",
+    "en": "Run your local backend server, trigger a long-running request, and send a SIGTERM signal using kill -15. Verify that the active request finishes and returns a valid response before the process exits."
+  },
+  "ask_question": true
+}
