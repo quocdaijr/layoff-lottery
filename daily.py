@@ -25,7 +25,8 @@ GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 RECENT_DAYS = 30
 GEMINI_PASSES = 2  # free tier often answers 503 "high demand" on several models at once
 RETRY_WAIT_S = 20
-MAX_CAPTION = 400  # vi + en captions together must fit Telegram's 1024-char photo caption
+MAX_CAPTION = 400  # meme caption; the whole card must fit one photo caption
+CAPTION_LIMIT = 1024  # Telegram photo caption, in UTF-16 units after HTML is parsed
 MAX_TEXT = 700
 EARLIEST_SCHEDULED_HOUR = 12  # card goes out at midday; GitHub runs cron hours late, never let one post early
 SHAPE = {"meme": ("vi", "en"), "lesson": ("topic", "vi", "en"), "skill": ("name", "vi", "en")}
@@ -40,7 +41,6 @@ Do not repeat these recent lessons: {lessons}
 Do not repeat these recent skills: {skills}"""
 
 QUESTION_VI = "Sao hôm nay chưa phải ngày cuối?"
-QUESTION_EN = "Why isn't today the end date?"
 FINAL_VI = "🎉 Đến ngày cuối rồi. Bạn đã sống sót {n} ngày. Dù kết quả thế nào, xổ số kết thúc ở đây."
 FINAL_EN = "🎉 End date reached. You survived {n} days. Whatever happened, the lottery ends here."
 
@@ -114,20 +114,32 @@ def counter(card, lang):
     return f"{label} {n}/{m}" if m else f"{label} {n}"
 
 
-def _block(card, lang):
-    e = html.escape
+def _caption(card, t, markup):
+    e = html.escape if markup else str
+    b = (lambda s: f"<b>{e(s)}</b>") if markup else str
     lines = [
-        f"🎟 <b>{counter(card, lang)}</b> " + ("sống sót" if lang == "vi" else "survived"),
-        f"📚 <b>{e(card['lesson']['topic'])}</b>: {e(card['lesson'][lang])}",
-        f"🛠 <b>{e(card['skill']['name'])}</b>: {e(card['skill'][lang])}",
+        e(t["meme"]), "",
+        f"🎟 {b(counter(card, 'vi'))} sống sót",
+        f"📚 {b(t['topic'])}: {e(t['lesson'])}",
+        f"🛠 {b(t['name'])}: {e(t['skill'])}",
     ]
     if card["ask_question"]:
-        lines.append("❓ " + (QUESTION_VI if lang == "vi" else QUESTION_EN))
+        lines.append("❓ " + QUESTION_VI)
     return "\n".join(lines)
 
 
+def _tg_len(text):
+    return len(text.encode("utf-16-le")) // 2
+
+
 def render_telegram(card):
-    return _block(card, "vi") + "\n\n" + _block(card, "en")
+    """The whole card as one Vietnamese photo caption; cut the longest text until it fits Telegram's limit."""
+    t = {"meme": card["meme"]["vi"], "topic": card["lesson"]["topic"], "lesson": card["lesson"]["vi"],
+         "name": card["skill"]["name"], "skill": card["skill"]["vi"]}
+    while (over := _tg_len(_caption(card, t, markup=False)) - CAPTION_LIMIT) > 0:
+        k = max(t, key=lambda key: _tg_len(t[key]))
+        t = {**t, k: t[k][:max(len(t[k]) - over - 1, 0)] + "…"}
+    return _caption(card, t, markup=True)
 
 
 # ---- io ------------------------------------------------------------------
@@ -211,8 +223,7 @@ def dry_send(_token, method, **params):
 
 def send_card(send, token, chat_id, card):
     send(token, "sendPhoto", chat_id=chat_id, photo=card["meme"]["url"],
-         caption=card["meme"]["vi"] + "\n" + card["meme"]["en"])
-    send(token, "sendMessage", chat_id=chat_id, text=render_telegram(card), parse_mode="HTML")
+         caption=render_telegram(card), parse_mode="HTML")
 
 
 def rebuild_index():
