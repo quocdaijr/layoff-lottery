@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "day_n": 179,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1o00in.jpg",
+    "vi": "Tôi đọc dòng \"môi trường tốc độ cao\" và \"kiêm nhiệm nhiều vai trò\" trong tin tuyển dụng: \"Đây có phải là ba công việc với một mức lương không?\"",
+    "en": "Me reading \"fast-paced environment\" and \"wear many hats\" in a job post: \"Is this three jobs for one salary?\""
+  },
+  "lesson": {
+    "topic": "Dead Letter Queues",
+    "vi": "Khi một thông điệp trong hàng đợi lỗi liên tục do dữ liệu hỏng hoặc bug, việc thử lại vô hạn sẽ làm nghẽn worker và chặn các thông điệp hợp lệ phía sau. Dead Letter Queue (DLQ) tự động tách các thông điệp độc hại này sang hàng đợi riêng sau một số lần thử nhất định để luồng chính tiếp tục chạy. Nhờ đó bạn có thể kiểm tra dữ liệu lỗi một cách an toàn và chạy lại chúng sau khi sửa xong nguyên nhân gốc.",
+    "en": "When a message in a queue fails repeatedly due to malformed data or a bug, infinite retries can clog the worker and block valid messages behind it. A Dead Letter Queue (DLQ) automatically moves poison messages out after a fixed number of attempts so normal traffic keeps flowing. You can then inspect the failed payloads safely and replay them once the root cause is fixed."
+  },
+  "skill": {
+    "name": "Audit queue retries",
+    "vi": "Chọn một background job hoặc queue consumer trong dịch vụ của bạn và kiểm tra cấu hình thử lại ngay hôm nay. Đảm bảo nó có giới hạn số lần thử tối đa và đẩy các job lỗi vĩnh viễn vào DLQ hoặc bảng lưu lỗi thay vì bỏ qua trong im lặng.",
+    "en": "Pick one background job or queue consumer in your service and check its retry policy today. Confirm it has a maximum retry limit and sends permanently failed jobs to a DLQ or error table instead of dropping them silently."
+  },
+  "ask_question": false
+}
