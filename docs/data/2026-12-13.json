@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "day_n": 182,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/64sz4u.png",
+    "vi": "Tôi khi ngó trộm lịch của HR xem có cuộc họp 15 phút đáng ngờ nào không.",
+    "en": "Me peeking at HR's calendar for suspicious 15-minute meetings."
+  },
+  "lesson": {
+    "topic": "Safe Schema Changes",
+    "vi": "Đừng bao giờ đổi tên hoặc xóa một cột database chỉ trong một lần deploy khi các instance ứng dụng cũ vẫn đang chạy, vì truy vấn của chúng sẽ lỗi ngay lập tức. Thay vào đó, hãy dùng pattern expand-and-contract: thêm cột mới, ghi vào cả hai cột, backfill dữ liệu cũ, chuyển sang đọc cột mới rồi mới xóa cột cũ ở lần sau. Cách này giúp quá trình rolling deploy diễn ra mượt mà và đảm bảo bạn luôn có thể rollback an toàn.",
+    "en": "Never rename or drop a database column in a single deployment while old application instances are still running, because their queries will fail immediately. Instead, use the expand-and-contract pattern: add the new column, write to both, backfill old rows, switch reads, and drop the old column later. This keeps rolling deployments smooth and ensures you can safely roll back."
+  },
+  "skill": {
+    "name": "Check migration safety",
+    "vi": "Kiểm tra ba file migration database gần nhất của team xem nếu chỉ rollback code ứng dụng thì có gây lỗi hệ thống không. Đánh dấu lại những thao tác rủi ro như đổi tên cột hay thêm ràng buộc NOT NULL mà thiếu giá trị mặc định.",
+    "en": "Inspect your team's last three database migrations and check if rolling back the application code alone would cause errors. Flag any risky operations like renaming columns or adding NOT NULL constraints without default values."
+  },
+  "ask_question": false
+}
