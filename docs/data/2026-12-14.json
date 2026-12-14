@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "day_n": 183,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/8tw3vb.png",
+    "vi": "Ngu ngơ: Tui viết code chạy được là vui rồi. Thông thái trung bình: Tui tối ưu câu lệnh SQL và thêm index. Đại sư đỉnh cao: Tui làm hệ thống phức tạp đến mức sếp không dám sa thải vì không ai hiểu code ngoài tui.",
+    "en": "Low IQ: I just write code that works. Mid IQ: I optimize SQL queries and add indexes. High IQ: I make the system so complex that management is too scared to lay me off because nobody else understands it."
+  },
+  "lesson": {
+    "topic": "API Versioning",
+    "vi": "Đừng bao giờ phá vỡ cấu trúc API cũ khi thay đổi logic backend, hãy dùng versioning qua URL hoặc HTTP Header. Điều này giúp các client bên ngoài không bị sập đột ngột khi bạn cập nhật tính năng mới.",
+    "en": "Never break existing API contracts when changing backend logic; instead, use URL path or HTTP header versioning. This ensures external clients do not crash unexpectedly when you ship new features."
+  },
+  "skill": {
+    "name": "Add API version prefix",
+    "vi": "Thêm tiền tố /v1/ vào các endpoint hiện tại của một service bạn đang quản lý để chuẩn bị cho các thay đổi trong tương lai.",
+    "en": "Add a /v1/ prefix to the current endpoints of a service you maintain to prepare for future breaking changes."
+  },
+  "ask_question": false
+}
