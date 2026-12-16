@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright==1.65.2   # drives the runner's preinstalled Chrome, no browser download
       - run: python -m unittest -v
+      - run: node --test   # the Cloudflare Worker trigger
+        working-directory: worker

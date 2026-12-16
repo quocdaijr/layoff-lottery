@@ -1,0 +1,9 @@
+name = "layoff-lottery-trigger"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["0 5 * * *"]  # UTC: 12:00 Asia/Ho_Chi_Minh
+
+[vars]
+REPO = "quocdaijr/layoff-lottery"
