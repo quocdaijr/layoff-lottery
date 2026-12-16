@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16",
+  "day_n": 185,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1e7ql7.jpg",
+    "vi": "Tim nhân sự đang gửi lịch họp 1-on-1 lúc 4 giờ chiều thứ Sáu. Đừng mở, tiếp tục code đi.",
+    "en": "HR is sending a Friday 4 PM 1-on-1 invite. Do not open it, keep coding."
+  },
+  "lesson": {
+    "topic": "Backend Load Shedding",
+    "vi": "Khi hệ thống bị quá tải, hãy chủ động từ chối bớt yêu cầu kém quan trọng thay vì để sập toàn bộ. Trả về mã lỗi 503 Service Unavailable kèm header Retry-After giúp bảo vệ các dịch vụ phụ thuộc không bị sập theo dây chuyền.",
+    "en": "When a system is overloaded, proactively shed non-critical traffic instead of letting everything crash. Returning a 503 Service Unavailable status with a Retry-After header protects downstream services from cascading failures."
+  },
+  "skill": {
+    "name": "Audit fallback logic",
+    "vi": "Kiểm tra lại một đoạn mã gọi dịch vụ ngoài của bạn xem có đang xử lý trường hợp dịch vụ đó chết hoàn toàn hay không. Viết một đoạn mã trả về giá trị mặc định an toàn thay vì để lỗi bung lên client.",
+    "en": "Review one external API call in your codebase to ensure it handles complete service outages gracefully. Write a fallback mechanism that returns safe default data instead of bubbling up unhandled errors."
+  },
+  "ask_question": true
+}
