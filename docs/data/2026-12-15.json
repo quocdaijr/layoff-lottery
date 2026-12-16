@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "day_n": 184,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/38el31.jpg",
+    "vi": "Vẽ tóc giả và mũi đỏ: Tự nhủ viết code Clean Code và unit test 100% thì sếp sẽ không bao giờ dám sa thải mình",
+    "en": "Drawing a red nose: Believing that 100% unit test coverage and clean code will protect you from layoffs"
+  },
+  "lesson": {
+    "topic": "API Pagination",
+    "vi": "Phân trang bằng con trỏ tốt hơn phân trang bằng offset khi bảng dữ liệu lớn. Thay vì dùng LIMIT và OFFSET làm tăng độ phức tạp khi số trang lớn, hãy dùng giá trị của bản ghi cuối cùng (như ID hoặc thời gian) để truy vấn trang tiếp theo.",
+    "en": "Cursor pagination performs better than offset pagination on large datasets. Instead of using LIMIT and OFFSET which slow down as the page number grows, use the last seen record's value like an ID or timestamp to fetch the next batch."
+  },
+  "skill": {
+    "name": "Audit offset pagination",
+    "vi": "Kiểm tra codebase xem có endpoint nào đang dùng LIMIT và OFFSET lớn hay không và đánh giá khả năng chuyển sang dùng phân trang dựa trên con trỏ.",
+    "en": "Scan your codebase for endpoints using high LIMIT and OFFSET values and evaluate migrating them to cursor-based pagination."
+  },
+  "ask_question": true
+}
