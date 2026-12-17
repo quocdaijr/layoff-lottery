@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "day_n": 186,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3i7p.jpg",
+    "vi": "Khi đám đông nghĩ rằng cấu trúc microservices sẽ giải quyết hết mọi vấn đề nhân sự",
+    "en": "When the crowd thinks microservices architecture will solve all headcount problems"
+  },
+  "lesson": {
+    "topic": "Microservices Migration",
+    "vi": "Việc tách monolith thành microservices không tự động làm hệ thống tốt hơn nếu ranh giới domain không rõ ràng. Hãy đảm bảo các dịch vụ độc lập về dữ liệu và có thể triển khai riêng biệt trước khi chia nhỏ. Tránh tạo ra hệ thống distributed monolith với độ trễ mạng lớn và phụ thuộc vòng tròn.",
+    "en": "Splitting a monolith into microservices does not automatically improve the system if domain boundaries are unclear. Ensure services are data-independent and independently deployable before breaking them down. Avoid creating a distributed monolith with high network latency and circular dependencies."
+  },
+  "skill": {
+    "name": "Map service dependencies",
+    "vi": "Vẽ sơ đồ phụ thuộc giữa dịch vụ hiện tại của bạn và các API bên ngoài để xác định điểm nghẽn cổ chai.",
+    "en": "Sketch a dependency map between your current service and external APIs to identify bottleneck points."
+  },
+  "ask_question": false
+}
