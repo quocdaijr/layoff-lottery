@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-18",
+  "day_n": 187,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/434i5j.png",
+    "vi": "Đội ngũ lãnh đạo thông báo không có sa thải, và đây là chiếc xe buýt mang tên dự án tái cơ cấu",
+    "en": "Management announcing there are no layoffs, and here comes the restructuring bus"
+  },
+  "lesson": {
+    "topic": "API Rate Limiting",
+    "vi": "Thuật toán Token Bucket là lựa chọn phổ biến để giới hạn tốc độ truy cập API nhờ tính linh hoạt cho phép bùng nổ lưu lượng ngắn hạn. Mỗi khách hàng có một xô chứa các token được lấp đầy với tốc độ cố định, và mỗi yêu cầu sẽ tiêu tốn một token. Khi xô cạn, các yêu cầu tiếp theo sẽ bị từ chối bằng mã lỗi HTTP 429.",
+    "en": "The Token Bucket algorithm is a popular choice for API rate limiting due to its flexibility in handling short traffic bursts. Each client has a bucket refilled with tokens at a fixed rate, and each request consumes a token. When the bucket is empty, subsequent requests are rejected with an HTTP 429 status code."
+  },
+  "skill": {
+    "name": "Implement Token Bucket",
+    "vi": "Viết một hàm trung gian đơn giản bằng ngôn ngữ backend của bạn để đếm số lượng yêu cầu theo địa chỉ IP trong Redis bằng khoảng thời gian một phút.",
+    "en": "Write a simple middleware function in your backend language to count requests per IP address in Redis using a one-minute TTL window."
+  },
+  "ask_question": true
+}
