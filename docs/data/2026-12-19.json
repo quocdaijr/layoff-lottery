@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-19",
+  "day_n": 188,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/m78d.jpg",
+    "vi": "Nhân viên: Làm sao để sếp không sa thải mình? / Kẻ ngốc: Làm việc chăm chỉ. / Nhân viên thông minh: Trở thành người duy nhất biết cách chạy cái service cổ lỗ sĩ này.",
+    "en": "Employee: How to avoid getting laid off? / Fool: Work very hard. / Smart employee: Become the only person who knows how to run this legacy monolith."
+  },
+  "lesson": {
+    "topic": "Database Replication",
+    "vi": "Replication giúp sao chép dữ liệu từ database chính sang database phụ để tăng khả năng đọc và dự phòng. Tuy nhiên, cần chú ý độ trễ replication có thể dẫn đến việc đọc phải dữ liệu cũ.",
+    "en": "Replication copies data from a primary database to replicas to scale read traffic and provide high availability. However, beware of replication lag which can cause clients to read stale data."
+  },
+  "skill": {
+    "name": "Check replication lag",
+    "vi": "Kiểm tra độ trễ replication hiện tại trên cơ sở dữ liệu của bạn để đảm bảo các bản sao đang đồng bộ tốt.",
+    "en": "Check the current replication lag on your database instances to ensure read replicas are properly synchronized."
+  },
+  "ask_question": false
+}
