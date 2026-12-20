@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-20",
+  "day_n": 189,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3qqcim.png",
+    "vi": "Thay đổi một dòng mã trước khi hết giờ làm, sếp nhớ mặt, HR né tên.",
+    "en": "Push one line of code before end of day, manager remembers you, HR skips your name."
+  },
+  "lesson": {
+    "topic": "Database Isolation Levels",
+    "vi": "Mức cô lập cơ sở dữ liệu xác định cách các thay đổi đồng thời hiển thị giữa các giao dịch. Hiểu rõ các mức như Đã đọc đã cam kết hoặc Đã lặp lại đọc giúp ngăn ngừa các lỗi kỳ lạ như đọc bẩn hoặc đọc ảo trong hệ thống có tải cao.",
+    "en": "Database isolation levels determine how concurrent changes are visible across transactions. Understanding levels like Read Committed or Repeatable Read prevents strange bugs like dirty reads or phantom reads in high-load systems."
+  },
+  "skill": {
+    "name": "Check database isolation level",
+    "vi": "Kiểm tra mức cô lập giao dịch mặc định hiện tại trong cơ sở dữ liệu sản phẩm của bạn. Xác định xem nó có phù hợp với các yêu cầu về tính nhất quán của dữ liệu hay không.",
+    "en": "Check the current default transaction isolation level in your production database. Determine whether it matches your application data consistency requirements."
+  },
+  "ask_question": false
+}
