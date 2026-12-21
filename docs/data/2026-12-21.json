@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "day_n": 190,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3kwur5.jpg",
+    "vi": "Tat ca anh em cua toi ghet phong hop bat ngo tu HR",
+    "en": "All my homies hate surprise HR meetings"
+  },
+  "lesson": {
+    "topic": "Database Deadlocks",
+    "vi": "Deadlock xay ra khi hai transaction cung tranh chap tai nguyen theo thu tu nguoc nhau, khien database phai huy mot transaction. De giam thieu, luon truy cap cac bang hoac hang theo cung mot thu tu nhat dinh trong toan bo ma nguon. Viec dat thoi gian cho (timeout) hop ly cho transaction cung giam thieu thoi gian treo he thong.",
+    "en": "Deadlocks occur when two transactions contend for resources in reverse order, forcing the database to abort one. To minimize them, always access tables or rows in a consistent, predetermined order across your codebase. Setting appropriate transaction timeouts also prevents threads from hanging indefinitely."
+  },
+  "skill": {
+    "name": "Audit transaction lock order",
+    "vi": "Kiem tra lai cac cau lenh truy van dong thoi trong code de dam bao thu tu khoa tai nguyen la nhat quan.",
+    "en": "Review concurrent query blocks in your code to ensure resource locking order is consistent."
+  },
+  "ask_question": true
+}
