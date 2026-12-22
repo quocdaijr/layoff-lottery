@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-22",
+  "day_n": 191,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3nx72a.png",
+    "vi": "Khi công ty thông báo tái cơ cấu nhưng bạn vừa đẩy commit sửa lỗi production hôm qua.",
+    "en": "When the company announces restructuring but you just pushed a production hotfix yesterday."
+  },
+  "lesson": {
+    "topic": "Database Transaction Logs",
+    "vi": "Write-Ahead Logging (WAL) đảm bảo tính toàn vẹn dữ liệu bằng cách ghi các thay đổi vào log trước khi cập nhật dữ liệu chính. Điều này cho phép cơ sở dữ liệu khôi phục trạng thái ổn định sau khi bị crash đột ngột.",
+    "en": "Write-Ahead Logging (WAL) ensures data integrity by recording changes to a log before updating the main data files. This allows the database to recover to a consistent state after an unexpected crash."
+  },
+  "skill": {
+    "name": "Check WAL status",
+    "vi": "Sử dụng lệnh kiểm tra cấu hình của cơ sở dữ liệu để xem chế độ WAL có đang được bật không. Xác nhận rằng log file của bạn không đầy để tránh gián đoạn ghi dữ liệu.",
+    "en": "Use your database command to verify if WAL mode is enabled. Confirm that your log file storage is not full to prevent write interruptions."
+  },
+  "ask_question": false
+}
