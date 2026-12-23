@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "day_n": 192,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1qg8fp.jpg",
+    "vi": "Thần chết sa thải gõ cửa phòng nhân sự, còn dev thì đang bận tối ưu hóa vòng lặp vô hạn.",
+    "en": "The layoff Grim Reaper knocks on HR's door, while the dev is busy optimizing an infinite loop."
+  },
+  "lesson": {
+    "topic": "Database Query Plan",
+    "vi": "Luôn kiểm tra EXPLAIN ANALYZE trước khi đưa câu lệnh SQL phức tạp lên môi trường sản xuất. Điều này giúp bạn phát hiện việc quét toàn bộ bảng (sequential scan) và thêm chỉ mục kịp thời.",
+    "en": "Always run EXPLAIN ANALYZE before deploying complex SQL queries to production. This helps you catch sequential scans and add necessary indexes proactively."
+  },
+  "skill": {
+    "name": "Run EXPLAIN on slow query",
+    "vi": "Lấy một câu lệnh SQL chạy chậm trong hệ thống của bạn và chạy EXPLAIN để xem kế hoạch thực thi của cơ sở dữ liệu.",
+    "en": "Take one slow SQL query from your system and run EXPLAIN to analyze its database execution plan."
+  },
+  "ask_question": false
+}
