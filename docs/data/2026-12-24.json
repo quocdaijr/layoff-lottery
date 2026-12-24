@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-24",
+  "day_n": 193,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1tkjq9.jpg",
+    "vi": "Khi cả sếp và tôi đều đang chờ thông báo sa thải từ HR.",
+    "en": "When both my boss and I are waiting for the layoff announcement from HR."
+  },
+  "lesson": {
+    "topic": "Database Indexes",
+    "vi": "Index không chỉ tăng tốc độ đọc, nó còn giúp giảm tải CPU cho database vì ít phải quét toàn bộ bảng hơn. Tuy nhiên, chỉ nên đánh index cho các cột thường xuyên được dùng trong mệnh đề WHERE hoặc JOIN để tránh làm chậm thao tác ghi.",
+    "en": "Indexes not only speed up reads, they reduce CPU load by avoiding full table scans. However, only index columns frequently used in WHERE or JOIN clauses to avoid unnecessary overhead during write operations."
+  },
+  "skill": {
+    "name": "Audit unused indexes",
+    "vi": "Kiểm tra database của bạn và tìm các index không bao giờ được sử dụng hoặc bị trùng lặp. Xóa chúng để cải thiện hiệu suất ghi mà không ảnh hưởng đến tốc độ truy vấn.",
+    "en": "Inspect your database to identify unused or redundant indexes. Removing them can improve write performance without degrading query speed."
+  },
+  "ask_question": false
+}
