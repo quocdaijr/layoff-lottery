@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-25",
+  "day_n": 194,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1bhw.jpg",
+    "vi": "BAO GIỜ CHÁU CƯỚI VỢ SAO CÔNG TY LẠI SA THẢI CHÁU VẬY BÀ",
+    "en": "WHEN ARE YOU GETTING MARRIED WHY DID YOUR COMPANY FIRE YOU GRANDMA"
+  },
+  "lesson": {
+    "topic": "Database Vacuum",
+    "vi": "Cơ sở dữ liệu PostgreSQL sử dụng cơ chế MVCC, nghĩa là các bản ghi bị xóa hoặc cập nhật sẽ để lại các hàng rác (dead tuples) chiếm không gian đĩa cho đến khi lệnh VACUUM được chạy. Việc chạy VACUUM định kỳ giúp giải phóng dung lượng và ngăn ngừa tình trạng phình bảng đột xuất. Thiết lập auto-vacuum đúng cách là chìa khóa để duy trì hiệu năng ổn định cho các bảng có tần suất ghi cao.",
+    "en": "PostgreSQL uses MVCC, meaning deleted or updated rows leave dead tuples behind that consume disk space until VACUUM runs. Running VACUUM regularly reclaims space and prevents unexpected table bloat. Configuring auto-vacuum properly is key to maintaining stable performance on high-write tables."
+  },
+  "skill": {
+    "name": "Check table bloat",
+    "vi": "Kiểm tra dung lượng thừa (bloat) và trạng thái auto-vacuum của các bảng lớn nhất trong cơ sở dữ liệu của bạn ngay hôm nay.",
+    "en": "Check for bloat and auto-vacuum status on your database's largest tables today."
+  },
+  "ask_question": false
+}
