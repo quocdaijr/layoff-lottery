@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-26",
+  "day_n": 195,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2eeunw.jpg",
+    "vi": "Lột mặt nạ kẻ phản diện 'tái cấu trúc ưu tiên AI' và phát hiện bên dưới thực chất chỉ là 'cắt giảm 20% nhân sự backend'.",
+    "en": "Unmasking the 'AI-first strategic restructuring' villain only to reveal it was 'cutting 20% of backend staff' all along."
+  },
+  "lesson": {
+    "topic": "Retry Jitter",
+    "vi": "Khi một service phụ thuộc vừa hồi phục sau sự cố, việc chỉ dùng exponential backoff có thể khiến mọi client thử lại vào đúng cùng một thời điểm và tạo ra đợt quá tải mới. Thêm độ trễ ngẫu nhiên (jitter) giúp phân tán các lần thử lại theo thời gian để hệ thống đang hồi phục không bị đánh sập lần nữa. Luôn kết hợp exponential backoff với jitter trong logic retry của bạn.",
+    "en": "When a downstream service recovers from an outage, pure exponential backoff can cause all clients to retry at the exact same intervals and trigger another traffic spike. Adding random jitter spreads retry attempts out over time so the recovering service is not overwhelmed again. Always combine exponential backoff with jitter in your retry logic."
+  },
+  "skill": {
+    "name": "Add jitter to retries",
+    "vi": "Tìm trong codebase của bạn các vòng lặp retry hoặc cấu hình HTTP client đang dùng thời gian chờ cố định hoặc chỉ exponential backoff thuần túy. Thêm hệ số ngẫu nhiên (jitter) vào thời gian chờ để ngăn chặn bão retry đồng bộ khi có sự cố.",
+    "en": "Search your codebase for retry loops or HTTP client retry configs that use fixed delays or pure exponential backoff. Add a randomized jitter factor to the wait time to prevent synchronized retry storms during outages."
+  },
+  "ask_question": false
+}
