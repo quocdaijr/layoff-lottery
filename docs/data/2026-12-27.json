@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-27",
+  "day_n": 196,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/27qxmb.jpg",
+    "vi": "Bọn họ định sa thải tao, nhưng tao vừa tối ưu hóa câu lệnh SQL từ 5 giây xuống 0.1 giây nên tao là nhà khoa học dữ liệu rồi.",
+    "en": "They are planning to lay me off, but I just optimized a SQL query from 5s to 0.1s so I am basically a data scientist."
+  },
+  "lesson": {
+    "topic": "Database Connection Leaks",
+    "vi": "Rò rỉ kết nối xảy ra khi ứng dụng mượn kết nối từ pool nhưng quên trả lại do lỗi ngoại lệ hoặc logic chưa đóng. Điều này nhanh chóng làm cạn kiệt các kết nối sẵn có, khiến dịch vụ ngừng phản hồi các yêu cầu mới. Hãy luôn sử dụng khối try-finally hoặc câu lệnh using để đảm bảo kết nối luôn được giải phóng.",
+    "en": "Connection leaks happen when an application borrows a connection from the pool but forgets to return it due to unhandled exceptions or missing cleanup logic. This rapidly exhausts available connections, causing the service to stop responding to new requests. Always use try-finally blocks or context managers to ensure connections are reliably released."
+  },
+  "skill": {
+    "name": "Audit connection release",
+    "vi": "Kiểm tra mã nguồn của bạn để đảm bảo mọi lệnh gọi mượn kết nối database đều có cơ chế đóng hoặc trả về pool ngay cả khi xảy ra lỗi.",
+    "en": "Review your codebase to ensure every database connection acquisition has a guaranteed release mechanism even when errors occur."
+  },
+  "ask_question": true
+}
