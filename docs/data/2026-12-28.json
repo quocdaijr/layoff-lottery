@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-28",
+  "day_n": 197,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/3vfrmx.jpg",
+    "vi": "Ban quản lý bước vào phòng làm việc trong khi bạn đang tự tin gõ lệnh fix bug",
+    "en": "Management walking into the room while you are confidently typing a hotfix"
+  },
+  "lesson": {
+    "topic": "API Idempotency",
+    "vi": "Tính bất biến (Idempotency) đảm bảo rằng một yêu cầu mạng được gọi nhiều lần vẫn cho ra một kết quả duy nhất. Điều này cực kỳ quan trọng cho các API thanh toán hoặc xử lý đơn hàng khi mạng bị rớt và client tự động gửi lại yêu cầu.",
+    "en": "Idempotency ensures that making the same API request multiple times produces the same result. This is crucial for payment or order processing APIs when network failures cause clients to retry requests automatically."
+  },
+  "skill": {
+    "name": "Add idempotency key",
+    "vi": "Bổ sung kiểm tra header Idempotency-Key vào một endpoint POST quan trọng để tránh tạo dữ liệu trùng lặp khi client gửi lại request.",
+    "en": "Add an Idempotency-Key header check to a critical POST endpoint to prevent duplicate data creation on client retries."
+  },
+  "ask_question": true
+}
