@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "day_n": 198,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2kbn1e.jpg",
+    "vi": "Khi bạn nhận ra mình vừa viết xong tài liệu kỹ thuật mà không có một ai đọc.",
+    "en": "When you realize you finished writing the technical documentation and nobody is reading it."
+  },
+  "lesson": {
+    "topic": "Technical Writing",
+    "vi": "Tài liệu kỹ thuật không chỉ để lưu trữ thông tin mà còn để giảm thiểu nợ kỹ thuật và giảm tải cho team. Hãy viết theo cấu trúc: vấn đề, giải pháp, và các trường hợp ngoại lệ để đồng nghiệp hiểu logic hệ thống của bạn ngay cả khi bạn không có ở đó.",
+    "en": "Technical documentation is not just for archiving info; it reduces technical debt and team support load. Structure your docs by documenting the problem, the solution, and edge cases so teammates understand your system logic when you are offline."
+  },
+  "skill": {
+    "name": "Document one endpoint",
+    "vi": "Hãy dành 30 phút để viết tài liệu cho một API endpoint phức tạp nhất mà bạn đang phụ trách. Bao gồm mô tả tham số đầu vào, logic xử lý chính và các trường hợp lỗi có thể xảy ra.",
+    "en": "Spend 30 minutes writing documentation for the most complex API endpoint you manage. Include input parameters, core processing logic, and potential error scenarios."
+  },
+  "ask_question": false
+}
