@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-30",
+  "day_n": 199,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/65939r.jpg",
+    "vi": "Không có sếp gọi đi fix bug lúc nửa đêm?",
+    "en": "No 3 AM production incident calls?"
+  },
+  "lesson": {
+    "topic": "Distributed Tracing",
+    "vi": "Distributed tracing giúp bạn theo dõi vòng đời của một request qua nhiều microservices bằng cách truyền một trace context độc nhất qua HTTP headers. Điều này giúp định vị chính xác service nào đang gây chậm trễ hoặc lỗi trong hệ thống phân tán.",
+    "en": "Distributed tracing lets you track the lifecycle of a request across multiple microservices by passing a unique trace context through HTTP headers. This helps pinpoint exactly which service is causing latency or failures in a distributed system."
+  },
+  "skill": {
+    "name": "Add trace context propagation",
+    "vi": "Thêm middleware vào service của bạn để đọc và truyền tiếp trace ID từ HTTP headers sang các lời gọi downstream.",
+    "en": "Add middleware to your service to read and forward trace IDs from incoming HTTP headers to all downstream calls."
+  },
+  "ask_question": false
+}
