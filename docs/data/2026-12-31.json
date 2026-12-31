@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-31",
+  "day_n": 200,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/39t1o.jpg",
+    "vi": "Uống nước ngắm sếp nói về tối ưu hóa chi phí khi tài khoản lương chưa tinh tinh.",
+    "en": "Cheers to surviving another sprint planning while whispering your own layoff lottery odds."
+  },
+  "lesson": {
+    "topic": "Thread Pool Sizing",
+    "vi": "Việc cấu hình kích thước thread pool quá lớn sẽ gây ra tình trạng context switching liên tục, làm giảm hiệu năng CPU. Ngược lại, pool quá nhỏ sẽ khiến request bị xếp hàng chờ đợi. Hãy tính toán dựa trên số nhân CPU và bản chất tác vụ I/O hay CPU bound.",
+    "en": "Configuring thread pool sizes too large causes excessive context switching, degrading CPU performance. Conversely, a pool that is too small leads to request queuing. Base your sizing calculation on the number of CPU cores and whether tasks are I/O bound or CPU bound."
+  },
+  "skill": {
+    "name": "Audit thread pool settings",
+    "vi": "Kiểm tra lại cấu hình thread pool trong ứng dụng backend của bạn và điều chỉnh cho phù hợp với phần cứng thực tế.",
+    "en": "Review the thread pool configurations in your backend application and adjust them to match actual hardware limits."
+  },
+  "ask_question": false
+}
