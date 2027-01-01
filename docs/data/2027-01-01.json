@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-01",
+  "day_n": 201,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/2cjr7j.jpg",
+    "vi": "Có phải đây là nhân sự đang làm cho hệ thống chạy ổn định không?",
+    "en": "Is this a person who keeps the system stable?"
+  },
+  "lesson": {
+    "topic": "Backpressure",
+    "vi": "Backpressure là cơ chế hệ thống hạ nguồn thông báo cho hệ thống thượng nguồn giảm tốc độ xử lý khi bị quá tải. Điều này giúp ngăn chặn việc tràn bộ nhớ đệm và sập hệ thống do không chịu nổi áp lực dữ liệu đột biến.",
+    "en": "Backpressure is a mechanism where downstream systems signal upstream systems to slow down when overloaded. It prevents buffer overflows and system crashes caused by an inability to handle sudden spikes in data traffic."
+  },
+  "skill": {
+    "name": "Audit queue throughput",
+    "vi": "Hãy kiểm tra tốc độ xử lý trung bình của hàng đợi so với tốc độ nạp dữ liệu vào để phát hiện nguy cơ quá tải tiềm ẩn.",
+    "en": "Check the average processing rate of your message queues against the ingestion rate to identify potential saturation risks."
+  },
+  "ask_question": false
+}
