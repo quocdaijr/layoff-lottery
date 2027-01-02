@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-02",
+  "day_n": 202,
+  "total_days": null,
+  "meme": {
+    "url": "https://i.imgflip.com/1yxkcp.jpg",
+    "vi": "Hôm nay không bị sa thải",
+    "en": "Surviving another day without getting laid off"
+  },
+  "lesson": {
+    "topic": "Zero Downtime Deployments",
+    "vi": "Triển khai không gián đoạn đòi hỏi quy trình cập nhật phần mềm mà người dùng không nhận ra sự cố. Hãy sử dụng chiến lược Blue-Green hoặc Rolling Update để đảm bảo luôn có instance đang chạy phục vụ traffic trong suốt quá trình thay đổi.",
+    "en": "Zero downtime deployments require updating software without users experiencing service interruptions. Use Blue-Green or Rolling Update strategies to ensure healthy instances continuously serve traffic while new code is being rolled out."
+  },
+  "skill": {
+    "name": "Audit deployment health check",
+    "vi": "Kiểm tra lại cấu hình liveness và readiness probe trong file cấu hình Kubernetes của bạn. Đảm bảo chúng trỏ đến đúng endpoint để hệ thống không ngắt traffic trước khi ứng dụng thực sự sẵn sàng.",
+    "en": "Review your Kubernetes liveness and readiness probe configurations. Ensure they point to correct endpoints so traffic is not routed before your application is truly ready."
+  },
+  "ask_question": false
+}
